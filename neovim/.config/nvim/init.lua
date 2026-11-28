@@ -27,7 +27,7 @@ require('gitsigns').setup {}
 
 require('fzf-lua').setup({
   winopts = { border = vim.o.winborder, preview = { border = vim.o.winborder } },
-  files = { file_icons = false, hidden = false },
+  files = { file_icons = false, },
   defaults = { formatter = 'path.dirname_first' }, -- Grey-out path before filename
   keymap = { fzf = { ['alt-a'] = 'toggle-all' } },
 })
