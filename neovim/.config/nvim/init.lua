@@ -7,7 +7,8 @@ vim.pack.add({
     'https://github.com/nvim-treesitter/nvim-treesitter',
     'https://github.com/ibhagwan/fzf-lua',
     'https://github.com/windwp/nvim-autopairs',
-    'https://github.com/lewis6991/gitsigns.nvim'
+    'https://github.com/abecodes/tabout.nvim',
+    'https://github.com/lewis6991/gitsigns.nvim',
 })
 
 require('catppuccin').setup {
@@ -21,6 +22,7 @@ require 'autocmds'
 require 'lsp'
 
 require('nvim-autopairs').setup {}
+require('tabout').setup {}
 require('gitsigns').setup {}
 
 require('fzf-lua').setup({
