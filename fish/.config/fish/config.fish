@@ -3,7 +3,7 @@ if not status is-interactive
 end
 
 set -gx COLORTERM truecolor
-set -gx EDITOR hx
+set -gx EDITOR nvim
 
 fish_add_path ~/.cargo/bin
 
@@ -25,8 +25,6 @@ alias ll 'ls -l'
 alias lla 'ls -lA'
 alias tmp 'cd $(mktemp -d)'
 alias cat bat
-alias vi nvim
-alias nv nvim
 
 # Abbreviations
 abbr -a g git
@@ -36,6 +34,10 @@ abbr -a gc git commit
 abbr -a gd git diff
 abbr -a gl git log --oneline -n 10
 abbr -a c clear
+abbr -a v nvim
+abbr -a vi nvim
+abbr -a vim nvim
+abbr -a nv nvim
 
 set -gx LS_COLORS "$(vivid generate catppuccin-macchiato)" # colors for fd
 
