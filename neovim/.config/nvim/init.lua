@@ -39,6 +39,7 @@ treesitter.install {
     'bash',
     'c',
     'go',
+    'rust',
 }
 
 vim.api.nvim_create_autocmd('FileType', {

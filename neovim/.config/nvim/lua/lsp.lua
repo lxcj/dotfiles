@@ -37,5 +37,6 @@ vim.lsp.enable({
     'lua_ls',
     'bashls',
     'gopls',
+    'rust_analyzer',
 })
 
