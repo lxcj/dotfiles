@@ -1,63 +1,34 @@
 vim.loader.enable()
 require('vim._core.ui2').enable {}
 
-vim.pack.add({
-    { src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
-    'https://github.com/neovim/nvim-lspconfig',
-    'https://github.com/nvim-treesitter/nvim-treesitter',
-    'https://github.com/ibhagwan/fzf-lua',
-    'https://github.com/windwp/nvim-autopairs',
-    'https://github.com/abecodes/tabout.nvim',
-    'https://github.com/lewis6991/gitsigns.nvim',
-})
+vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
 
-require('catppuccin').setup {
-    flavour = 'macchiato',
-}
-vim.cmd.colorscheme('catppuccin')
+-- Bootstrap lazy.nvim
+local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
-require 'options'
-require 'keymaps'
-require 'autocmds'
-require 'lsp'
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
+  local lazyrepo = "https://github.com/folke/lazy.nvim.git"
+  local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
+  if vim.v.shell_error ~= 0 then
+    vim.api.nvim_echo({
+      { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
+      { out, "WarningMsg" },
+      { "\nPress any key to exit..." },
+    }, true, {})
+    vim.fn.getchar()
+    os.exit(1)
+  end
+end
 
-require('nvim-autopairs').setup {}
-require('tabout').setup {}
-require('gitsigns').setup {}
+vim.opt.rtp:prepend(lazypath)
+require("lazy").setup("plugins")
 
-require('fzf-lua').setup({
-  winopts = { border = vim.o.winborder, preview = { border = vim.o.winborder } },
-  files = { file_icons = false, },
-  defaults = { formatter = 'path.dirname_first' }, -- Grey-out path before filename
-  keymap = { fzf = { ['alt-a'] = 'toggle-all' } },
-})
+vim.cmd.colorscheme "catppuccin"
 
-local treesitter = require('nvim-treesitter')
-treesitter.setup {}
-treesitter.install {
-    'lua',
-    'bash',
-    'c',
-    'go',
-    'rust',
-}
+require "options"
+require "autocmds"
+require "keymaps"
 
-vim.api.nvim_create_autocmd('FileType', {
-    pattern = '*',
-    callback = function (args)
-        local buf = args.buf
-        local ft = vim.bo[buf].filetype
+vim.opt.statusline = " %f %m %=%y %l:%c "
 
-        local lang = vim.treesitter.language.get_lang(ft)
-        if not lang then
-            return
-        end
-
-        local ok_add = pcall(vim.treesitter.language.add, lang)
-        if not ok_add then
-            return
-        end
-
-        pcall(vim.treesitter.start, buf, lang)
-    end,
-})
