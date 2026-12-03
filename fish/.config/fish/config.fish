@@ -6,6 +6,7 @@ set -gx COLORTERM truecolor
 set -gx EDITOR nvim
 
 fish_add_path ~/.cargo/bin
+fish_add_path $PNPM_HOME
 
 set fish_greeting # disable greeting
 set -g fish_autosuggestion_enabled 0
