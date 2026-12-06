@@ -3,7 +3,10 @@ return {
     "catppuccin/nvim",
     name = "catppuccin",
     priority = 1000,
-    opts = { flavour = "macchiato" },
+    opts = {
+      flavour = "macchiato",
+      no_italic = true,
+    },
   },
 
   {
