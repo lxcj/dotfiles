@@ -12,7 +12,6 @@ set fish_greeting # disable greeting
 set -g fish_autosuggestion_enabled 0
 set fish_prompt_pwd_dir_length 20
 set -g hydro_multiline true
-set -g hydro_cmd_duration_threshold 43200000 # set to 12h to avoid displaying duration
 
 # Remove underline from command lines
 set fish_color_command normal
@@ -35,16 +34,15 @@ abbr -a gc git commit
 abbr -a gd git diff
 abbr -a gl git log --oneline -n 10
 abbr -a c clear
-abbr -a v nvim
+abbr -a v vis
+abbr -a nv nvim
 abbr -a vi nvim
 abbr -a vim nvim
-abbr -a nv nvim
 
 set -gx LS_COLORS "$(vivid generate catppuccin-macchiato)" # colors for fd
 
 # Catppuccin Macchiato for fzf
 set -gx FZF_DEFAULT_OPTS "\
-    --layout=reverse \
     --color=fg:#cad3f5 \
     --color=bg:#24273a \
     --color=hl:#ed8796 \
