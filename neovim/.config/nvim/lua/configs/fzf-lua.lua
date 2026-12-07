@@ -7,6 +7,7 @@ map("n", "<leader>d", function() fzf.quickfix() end, { desc = "Open quickfix lis
 map("n", "<leader>s", function() fzf.treesitter() end, { desc = "Open symbol picker" })
 map("n", "<leader>a", function() fzf.lsp_code_actions() end, { desc = "Code actions" })
 map("n", "<leader>/", function() fzf.live_grep() end, { desc = "Global search in workspace folder" })
+map("n", "<leader>g", function() fzf.grep_curbuf() end, { desc = "Global search in workspace folder" })
 map("n", "<leader>?", function() fzf.commands() end, { desc = "Search commands" })
 
 return {
