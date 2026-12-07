@@ -42,12 +42,4 @@ return {
     event = "InsertEnter",
     config = true,
   },
-
-  {
-    "abecodes/tabout.nvim",
-    lazy = false,
-    config = function()
-      require("tabout").setup {}
-    end,
-  },
 }

@@ -2,10 +2,11 @@ local map = vim.keymap.set
 
 map("n", "<esc>", function() vim.cmd.nohlsearch() end) -- Clear search highlights
 
-map("i", ";;", "<Esc>m`A;<Esc>`'li", { desc = "Add semicolon at EOL" })
-map("i", ",,", "<Esc>m`A,<Esc>`'li", { desc = "Add comma at EOL" })
+-- tab out
+local closers = { ["]"] = true, [")"] = true, ["}"] = true, ["'"] = true, ['"'] = true }
 
--- bufferline
-map("n", "<A-.>", "<cmd>BufferLineCycleNext<cr>")
-map("n", "<A-,>", "<cmd>BufferLineCyclePrev<cr>")
+map("i", "<Tab>", function()
+  local next_char = vim.fn.getline("."):sub(vim.fn.col("."), vim.fn.col("."))
+  return closers[next_char] and "<Right>" or "<Tab>"
+end, { expr = true, noremap = true, replace_keycodes = true })
 
