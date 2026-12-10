@@ -3,6 +3,7 @@ return {
     "bash",
     "go",
     "lua",
+    "ruby",
     "rust",
   },
 }

@@ -37,6 +37,7 @@ local servers = {
   "bashls",
   "gopls",
   "lua_ls",
+  "ruby_lsp",
   "rust_analyzer",
 }
 vim.lsp.enable(servers)
