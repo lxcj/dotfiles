@@ -1,9 +1,14 @@
-.PHONY: stow install git
+.PHONY: all symlinks install git
 
-all: stow install
+CONFIG_DIRS := bat fish helix mise nvim tealdeer tmux
 
-stow:
-	stow --restow git fish bat helix tmux mise tealdeer neovim
+all: symlinks install
+
+symlinks:
+	mkdir -p "$(HOME)/.config"
+	@for dir in $(CONFIG_DIRS); do \
+		ln -sfnT "$(CURDIR)/$$dir" "$(HOME)/.config/$$dir"; \
+	done
 
 install:
 	yay -S --needed - < packages.txt

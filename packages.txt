@@ -29,7 +29,6 @@ ruby-lsp
 ruff
 rust
 rust-analyzer
-stow
 sudo
 taplo-cli
 tealdeer
