@@ -24,8 +24,6 @@ neovim
 openssh
 pnpm
 ripgrep
-ruby
-ruby-lsp
 ruff
 rust
 rust-analyzer

@@ -6,3 +6,7 @@ compile = false
 
 [settings.python]
 compile = false
+
+[tools]
+"gem:ruby-lsp" = "latest"
+ruby = "latest"
