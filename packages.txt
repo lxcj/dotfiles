@@ -22,7 +22,6 @@ luarocks
 make
 man-db
 mise
-nano
 neovim
 openssh
 pnpm
