@@ -23,6 +23,13 @@ autocmd("BufReadPost", {
   end,
 })
 
+-- Disable automatic comment insertion
+autocmd("FileType", {
+  callback = function()
+    vim.opt_local.formatoptions:remove({ "r", "o" })
+  end,
+})
+
 autocmd("FileType", {
   pattern = "*",
   callback = function()
