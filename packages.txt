@@ -12,7 +12,7 @@ git
 go
 golangci-lint
 gopls
-helix-steel-git
+helix
 jq
 lldb
 lua-language-server
