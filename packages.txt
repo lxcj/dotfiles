@@ -41,8 +41,6 @@ vis
 vis-lexers
 vivid
 wget
-yay
-yay-debug
 zig
 zip
 zls

@@ -5,14 +5,17 @@ CONFIG_DIRS := bat fish helix mise nvim tealdeer tmux
 all: symlinks install
 
 symlinks:
-	mkdir -p "$(HOME)/.config"
+	@echo "==> Creating symlinks..."
+	@mkdir -p "$(HOME)/.config"
 	@for dir in $(CONFIG_DIRS); do \
 		ln -sfnT "$(CURDIR)/$$dir" "$(HOME)/.config/$$dir"; \
 	done
 
 install:
-	yay -S --needed - < packages.txt
+	@echo "==> Installing packages..."
+	sudo pacman -S --needed - < packages.txt
 	mise install
+	@echo "==> Updating caches..."
 	tldr --update
 	bat cache --build
 
